@@ -49,7 +49,7 @@ after it sends the evidence.
 | `lib/ontology_mapper.rb` | Converts the XML to a Confirmate ontology resource and removes passwords, tokens and 2FA secrets |
 | `lib/token_manager.rb` | Gets an OAuth2 token with the client credentials flow |
 | `lib/confirmate_client.rb` | Sends `POST /v1/evidence_store/evidence`, gets a new token on HTTP 401 and tries 3 times on other temporary errors |
-| `templates/hook-*.tmpl` | The 12 hook definitions that `install.sh` registers with `onehook create` |
+| `templates/hook-*.tmpl` | The 14 hook definitions that `install.sh` registers with `onehook create` |
 
 Refer to [Resource mapping](mapping.md) for every field the add-on sends and the
 controls it supports.

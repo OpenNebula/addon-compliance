@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Two new hooks, `hook-confirmate-sg-attach` and `hook-confirmate-sg-detach`, send the NIC evidence again when a
+  security group is attached to or detached from a NIC (`one.vm.attachsg`, `one.vm.detachsg`). Before, the change
+  reached the Evidence Store only at the next VM state change.
+
 ## 1.0.0 (2026-11-18)
 
 First public release in the OpenNebula GitHub organization.

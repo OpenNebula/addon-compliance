@@ -9,7 +9,7 @@ metrics, and the EMERALD UI shows the results.
 
 How it works:
 
-1. A VM, NIC, image, network, user or datastore changes in OpenNebula.
+1. A VM, NIC, security group of a NIC, image, network, user or datastore changes in OpenNebula.
 2. An OpenNebula hook runs the add-on on the Front-end.
 3. The add-on converts the resource to evidence and removes passwords, tokens and 2FA secrets.
 4. The add-on sends the evidence to the Confirmate Evidence Store, with an OAuth2 token.
@@ -60,7 +60,7 @@ To test without a real deployment, start a local Confirmate first with
 | OpenNebula event | Evidence sent |
 |---|---|
 | VM enters RUNNING or POWEROFF, or is terminated | VirtualMachine, one NetworkInterface per NIC, one BlockStorage per disk |
-| NIC attached or detached | One NetworkInterface per NIC, and the VirtualMachine again |
+| NIC attached or detached, or a security group attached to or detached from a NIC | One NetworkInterface per NIC, and the VirtualMachine again |
 | Image becomes READY | VMImage |
 | Virtual network created | VirtualNetwork |
 | User created or updated | Identity |
@@ -88,7 +88,7 @@ sudo ./install.sh
 ```
 
 The installer copies the scripts to `/var/lib/one/remotes/hooks/`, the
-configuration to `/etc/one/confirmate-evidence.conf`, and registers 12 hooks.
+configuration to `/etc/one/confirmate-evidence.conf`, and registers 14 hooks.
 
 `sudo ./uninstall.sh` removes the hooks and scripts and asks before it deletes
 the configuration.
@@ -135,7 +135,7 @@ UUID.
 
 ## Usage
 
-Check that the 12 hooks are registered and follow the log:
+Check that the 14 hooks are registered and follow the log:
 
 ```bash
 sudo -u oneadmin onehook list | grep -c hook-confirmate   # expect 12
@@ -152,7 +152,7 @@ Confirmate.
 |---|---|
 | `HTTP 401` in the add-on log | Wrong `client_id` or `client_secret`, or `auth.enabled` doesn't match the server |
 | `HTTP 400` with a validation message | `target_of_evaluation_id` is not a real ToE. Copy it from the EMERALD UI |
-| Fewer than 12 hooks registered | Register the templates by hand, as shown in [docs/troubleshooting.md](docs/troubleshooting.md) |
+| Fewer than 14 hooks registered | Register the templates by hand, as shown in [docs/troubleshooting.md](docs/troubleshooting.md) |
 
 [docs/troubleshooting.md](docs/troubleshooting.md) covers the other cases.
 

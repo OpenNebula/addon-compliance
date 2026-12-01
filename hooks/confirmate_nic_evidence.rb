@@ -1,8 +1,9 @@
 #!/usr/bin/ruby
 # =============================================================================
-# confirmate_nic_evidence.rb - NIC attach/detach evidence hook
+# confirmate_nic_evidence.rb - NIC and security group attach/detach evidence hook
 # =============================================================================
-# OpenNebula API hook triggered on one.vm.attachnic and one.vm.detachnic calls.
+# OpenNebula API hook triggered on one.vm.attachnic, one.vm.detachnic,
+# one.vm.attachsg and one.vm.detachsg calls.
 # Extracts NIC data from the API hook template and sends NetworkInterface
 # evidence to Confirmate's Evidence Store.
 #
@@ -33,12 +34,10 @@ end
 
 HookCommon.run('confirmate_nic_evidence') do |api_xml, mapper, client, logger|
   # For one.vm.attachnic and one.vm.detachnic the payload carries the VM XML
-  # after the call.
-  vm_xml, vm_id = HookCommon.extra_resource(api_xml, 'VM')
-  if vm_xml.nil?
-    logger.warn('No VM element in API hook payload, skipping')
-    next
-  end
+  # after the call. one.vm.attachsg and one.vm.detachsg post only the call
+  # parameters, so the VM is read back with its id (second IN parameter).
+  vm_xml, vm_id = HookCommon.extra_resource(api_xml, 'VM') || HookCommon.read_back(api_xml, 'onevm', logger)
+  next if vm_xml.nil?
 
   logger.info("NIC change detected for VM #{vm_id}")
 
