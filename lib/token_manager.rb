@@ -2,8 +2,8 @@
 # TokenManager - OAuth2 token management for Confirmate API
 # =============================================================================
 # Obtains and caches bearer tokens via the OAuth 2.0 client_credentials
-# grant against an OpenID Connect provider. In production (EMERALD Pilot 4)
-# this is Keycloak; for local testing it is Confirmate's embedded OAuth
+# grant against an OpenID Connect provider. In production
+# this is usually Keycloak; for local testing it is Confirmate's embedded OAuth
 # server. Any RFC 6749 compatible token endpoint works.
 # Automatically refreshes tokens before expiry. Thread-safe.
 #

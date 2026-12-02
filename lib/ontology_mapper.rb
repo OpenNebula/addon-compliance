@@ -32,7 +32,7 @@ class OntologyMapper
   # Mirrored defaults.
   #
   # The Evidence Store speaks protojson, which omits proto3 default values, so
-  # a `false` boolean and an empty list disappear from the JSON the EMERALD UI
+  # a `false` boolean and an empty list disappear from the JSON a dashboard
   # renders. `atRestEncryption.customerKeyEncryption.enabled = false` arrives
   # as `"atRestEncryption": {"customerKeyEncryption": {}}`, and an auditor
   # reading that panel cannot tell "OpenNebula reported not encrypted" from
@@ -135,7 +135,7 @@ class OntologyMapper
     # Internet-accessible if any NIC is reachable from outside (was publicIp)
     has_public_ip = collect_elements(vm, 'TEMPLATE/NIC').any? { |nic| public_nic?(nic) }
 
-    # CXB OpenNebula custom controls (CIS). Computed booleans are emitted as
+    # Custom CIS controls. Computed booleans are emitted as
     # labels so the custom metrics can evaluate them; the raw XML stays attached
     # for ground-truth audit.
     labels = {
@@ -196,7 +196,7 @@ class OntologyMapper
   # @param sg_xml_by_id [Hash] optional {sgId => `onesecgroup show -x` XML}.
   #   When the rules of EVERY security group of a NIC are readable, the NIC
   #   carries `accessRestriction.l3Firewall` with `restrictedPorts` — the field
-  #   the EMERALD `RestrictSSH` metric evaluates (`== "22"`). Omitted on
+  #   the `RestrictSSH` metric evaluates (`== "22"`). Omitted on
   #   partial/no coverage (same integrity rule as the VM ssh/rdp labels).
   def map_nics(xml_str, sg_xml_by_id: {})
     doc = REXML::Document.new(xml_str)
@@ -536,7 +536,7 @@ class OntologyMapper
   # NIC's security groups, or nil when the rules are unknown (no SGs listed, no
   # SG data supplied, or any referenced group unreadable — never guess).
   #
-  # `restrictedPorts` is scoped to SSH for now: the EMERALD `RestrictSSH`
+  # `restrictedPorts` is scoped to SSH for now: the `RestrictSSH`
   # metric checks strict equality `restrictedPorts == "22"`, so emitting a
   # broader list (e.g. "22,3389") would fail a genuinely compliant NIC. The
   # RDP state stays available in the VM's `labels.rdpRestricted`.

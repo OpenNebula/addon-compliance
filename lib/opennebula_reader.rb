@@ -56,8 +56,8 @@ module OpenNebulaReader
 
   # True only when the VM has at least one completed backup (`BACKUP_IDS`).
   # A populated `BACKUP_CONFIG` with no backup ever run does not count: a
-  # policy that never executed protects nothing, so it reports false, the
-  # strict reading agreed with CaixaBank for the pilot. An empty `<BACKUPS>`
+  # policy that never executed protects nothing, so it reports false (the
+  # strict reading). An empty `<BACKUPS>`
   # block is likewise a real non-compliance rather than missing evidence.
   #
   # @param vm [REXML::Element] the VM root element
@@ -242,8 +242,8 @@ module OpenNebulaReader
   end
 
   # Sources allowed to reach the management ports (SSH 22, RDP 3389), for the
-  # `allowedSources` ontology field. Scoped to those ports on purpose: the CXB
-  # bastion metrics ask who can reach SSH/RDP, and a single firewall-level list
+  # `allowedSources` ontology field. Scoped to those ports on purpose: the bastion
+  # metrics ask who can reach SSH/RDP, and a single firewall-level list
   # mixing web traffic sources in would fail compliant NICs.
   def management_sources(rules)
     rules.select { |r| %w[ALL TCP].include?(r['protocol']) }

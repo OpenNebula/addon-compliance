@@ -91,7 +91,7 @@ class TestOntologyMapper < Minitest::Test
     assert_equal 'test-tool', evidence['toolId']
     vm = evidence['resource']['virtualMachine']
     assert_equal 'one-vm-42', vm['id']
-    assert_equal 'emerald-test-vm', vm['name']
+    assert_equal 'test-vm', vm['name']
   end
 
   def test_map_vm_creation_time
@@ -168,7 +168,7 @@ class TestOntologyMapper < Minitest::Test
     assert evidence['resource']['virtualMachine']['raw'],     'raw must be on the ontology resource'
   end
 
-  # --- CXB OpenNebula custom-control labels (CIS 4.3/4.4/9.2/9.3) ---
+  # --- Custom CIS control labels (CIS 4.3/4.4/9.2/9.3) ---
 
   def test_map_vm_has_disk_and_public_ip_labels
     vm = @mapper.map_vm(File.read(fixture('vm_template.xml')))['resource']['virtualMachine']
@@ -290,7 +290,7 @@ class TestOntologyMapper < Minitest::Test
     refute nic0.key?('accessRestriction'), 'old accessRestriction field must be gone'
   end
 
-  # --- NIC accessRestriction.l3Firewall (EMERALD RestrictSSH metric) ---
+  # --- NIC accessRestriction.l3Firewall (RestrictSSH metric) ---
 
   HTTPS_ONLY_SG = '<SECURITY_GROUP><TEMPLATE><RULE><PROTOCOL>TCP</PROTOCOL>' \
                   '<RANGE>443</RANGE><RULE_TYPE>INBOUND</RULE_TYPE></RULE></TEMPLATE></SECURITY_GROUP>'

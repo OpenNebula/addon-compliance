@@ -1,6 +1,6 @@
 <VM>
   <ID>42</ID>
-  <NAME>emerald-test-vm</NAME>
+  <NAME>test-vm</NAME>
   <STATE>3</STATE>
   <LCM_STATE>3</LCM_STATE>
   <STIME>1709013200</STIME>

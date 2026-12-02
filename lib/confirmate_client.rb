@@ -41,7 +41,7 @@ class ConfirmateClient
     @token_manager = TokenManager.new(config, @logger)
 
     # A single OpenNebula installation is often assessed under more than one
-    # Target of Evaluation at once, for instance the pilot's own ToE and a
+    # Target of Evaluation at once, for instance the production ToE and a
     # second one used to try a certification scheme without disturbing it.
     # Mirroring here rather than in the hooks means every hook gains it and
     # none of them had to change.
