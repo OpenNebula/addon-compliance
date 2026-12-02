@@ -7,7 +7,7 @@
 # Evidence Store, so the ObjectStoragePublicAccessDisabled metric can assess
 # whether a datastore is open to other users.
 #
-# Part of emerald-addon-clouditor (EMERALD project)
+# Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
 
 ONE_LOCATION = ENV['ONE_LOCATION']

@@ -1,11 +1,15 @@
-# EMERALD Evidence Add-on for OpenNebula
+# OneCompliance Add-on for OpenNebula
 
 ## Description
 
-This add-on sends security evidence from an [OpenNebula](https://opennebula.io)
-cloud to [Confirmate](https://github.com/confirmate/confirmate), the compliance
-engine of Fraunhofer AISEC. Confirmate checks the evidence against EUCS and CIS
-metrics, and the EMERALD UI shows the results.
+OneCompliance is a community add-on for continuous security compliance in
+[OpenNebula](https://opennebula.io). It collects security evidence from the
+OpenNebula cloud each time a resource changes, and sends it to an external
+compliance engine.
+
+The first integration is [Confirmate](https://github.com/confirmate/confirmate),
+the compliance engine of Fraunhofer AISEC. Confirmate checks the evidence
+against EUCS and CIS metrics.
 
 How it works:
 
@@ -37,7 +41,7 @@ ruby tests/smoke.rb   # end-to-end POST, skipped if no Confirmate is reachable
 
 ## Compatibility
 
-* Tested with OpenNebula 7.4 on the EMERALD Pilot 4 Front-end.
+* Tested with OpenNebula 7.4.
 
 ## Requirements
 
@@ -49,8 +53,8 @@ ruby tests/smoke.rb   # end-to-end POST, skipped if no Confirmate is reachable
 ### Confirmate
 
 * The URL of a Confirmate Evidence Store.
-* An OAuth2 client for it. In an EMERALD deployment, Keycloak issues the token.
-* The ID of a Target of Evaluation (ToE) from the EMERALD UI.
+* An OAuth2 client for it, for example a Keycloak service client.
+* The ID of a Target of Evaluation (ToE) in Confirmate.
 
 To test without a real deployment, start a local Confirmate first with
 [docs/local-confirmate.md](docs/local-confirmate.md).
@@ -79,11 +83,22 @@ supports.
 * The add-on doesn't keep a queue. If the Evidence Store doesn't answer after
   3 attempts, the evidence of that event is lost and the error is in the log.
 
+## Support Status
+
+| Item | Status |
+|---|---|
+| Type | Community add-on |
+| OpenNebula versions | Tested with OpenNebula 7.4 |
+| Compliance engines | Confirmate only, in this version |
+| Support | Best effort, from the community |
+| Bugs and requests | [GitHub issues](https://github.com/OpenNebula/addon-compliance/issues) |
+| Known limits | Refer to [Limitations](#limitations) |
+
 ## Installation
 
 ```bash
-git clone https://github.com/OpenNebula/emerald-addon-clouditor
-cd emerald-addon-clouditor
+git clone https://github.com/OpenNebula/addon-compliance
+cd addon-compliance
 sudo ./install.sh
 ```
 
@@ -95,8 +110,8 @@ the configuration.
 
 ## Configuration
 
-Edit `/etc/one/confirmate-evidence.conf`. In an EMERALD deployment, Keycloak
-issues the token, so ask the platform operator for a service client.
+Edit `/etc/one/confirmate-evidence.conf`. Ask the operator of the Confirmate
+deployment for an OAuth2 service client.
 
 ```yaml
 confirmate:
@@ -108,7 +123,7 @@ confirmate:
     client_secret: "<service-client-secret>"
 
 evidence:
-  target_of_evaluation_id: "<ToE UUID from the EMERALD UI>"
+  target_of_evaluation_id: "<ToE UUID from Confirmate>"
 ```
 
 ```bash
@@ -138,7 +153,7 @@ UUID.
 Check that the 14 hooks are registered and follow the log:
 
 ```bash
-sudo -u oneadmin onehook list | grep -c hook-confirmate   # expect 12
+sudo -u oneadmin onehook list | grep -c hook-confirmate   # expect 14
 sudo tail -f /var/log/one/confirmate-evidence.log
 ```
 
@@ -151,7 +166,7 @@ Confirmate.
 | Symptom | Cause and fix |
 |---|---|
 | `HTTP 401` in the add-on log | Wrong `client_id` or `client_secret`, or `auth.enabled` doesn't match the server |
-| `HTTP 400` with a validation message | `target_of_evaluation_id` is not a real ToE. Copy it from the EMERALD UI |
+| `HTTP 400` with a validation message | `target_of_evaluation_id` is not a real ToE. Copy it from Confirmate |
 | Fewer than 14 hooks registered | Register the templates by hand, as shown in [docs/troubleshooting.md](docs/troubleshooting.md) |
 
 [docs/troubleshooting.md](docs/troubleshooting.md) covers the other cases.

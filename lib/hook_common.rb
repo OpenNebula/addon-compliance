@@ -6,7 +6,7 @@
 # it reads the payload, loads the configuration, creates the logger, and
 # catches every error, so that a hook never blocks an OpenNebula operation.
 #
-# Part of emerald-addon-clouditor (EMERALD project)
+# Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
 
 ONE_LOCATION = ENV['ONE_LOCATION'] unless defined?(ONE_LOCATION)

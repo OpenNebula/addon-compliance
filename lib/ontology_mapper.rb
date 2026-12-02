@@ -10,7 +10,7 @@
 #   - VMImage         (from ONE Image XML)
 #   - VirtualNetwork  (from ONE Virtual Network XML)
 #
-# Part of emerald-addon-clouditor (EMERALD project)
+# Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
 
 require 'rexml/document'
@@ -74,7 +74,7 @@ class OntologyMapper
        || !@target_of_evaluation_id.match?(UUID_FORMAT)
       raise "evidence.target_of_evaluation_id is unset or not a UUID " \
             "(#{@target_of_evaluation_id.inspect}). Paste the real ToE UUID " \
-            "from the EMERALD UI into confirmate-evidence.conf."
+            "from Confirmate into confirmate-evidence.conf."
     end
 
     # The all-zeros UUID is the shipped placeholder. It is a *valid* ToE only

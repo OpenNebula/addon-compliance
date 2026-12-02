@@ -89,7 +89,7 @@ Each result points to its evidence by ID.
 
 An empty `{}` usually means the account cannot read the ToE. A service client
 like the one the add-on uses can send evidence but often cannot read results,
-so query with the EMERALD UI account or an administrator.
+so query with a user account or an administrator.
 
 ## Smoke test
 

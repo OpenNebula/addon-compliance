@@ -21,10 +21,10 @@ after it sends the evidence.
 └──────────────────────────────────────────────────────────────────────┘
                                    │
                                    │  POST /v1/evidence_store/evidence
-                                   │  HTTPS + OAuth2 token (Keycloak in EMERALD)
+                                   │  HTTPS + OAuth2 token (for example Keycloak)  
                                    ▼
 ┌──────────────────────────────────────────────────────────────────────┐
-│  Confirmate (Fraunhofer AISEC), EMERALD assessment services          │
+│  Confirmate (Fraunhofer AISEC)                                       │
 │                                                                      │
 │  ┌──────────────┐     ┌──────────────────┐     ┌──────────────────┐  │
 │  │  Evidence    │     │  Assessment      │     │  Orchestrator    │  │
@@ -35,7 +35,7 @@ after it sends the evidence.
                                    │  assessment results
                                    ▼
                        ┌────────────────────────┐
-                       │  EMERALD UI            │
+                       │  Confirmate UI         │
                        │  compliance dashboard  │
                        └────────────────────────┘
 ```

@@ -1,11 +1,11 @@
 #!/bin/bash
 # =============================================================================
-# emerald-addon-clouditor - Installer
+# OneCompliance add-on - Installer
 # =============================================================================
-# Installs the Confirmate Evidence Collection Gateway for OpenNebula.
+# Installs the OneCompliance add-on for OpenNebula.
 # Run as root or oneadmin on the OpenNebula Front-End.
 #
-# Part of the EMERALD project (EU Horizon Europe, Grant No. 101120688)
+# https://github.com/OpenNebula/addon-compliance
 # =============================================================================
 
 set -e
@@ -28,7 +28,7 @@ else
 fi
 
 echo "======================================"
-echo " emerald-addon-clouditor - Installer"
+echo " OneCompliance add-on - Installer"
 echo "======================================"
 echo ""
 echo "Hooks directory: $HOOKS_DIR"
@@ -115,7 +115,7 @@ echo "======================================"
 echo ""
 echo "Next steps:"
 echo "  1. Edit $ETC_DIR/confirmate-evidence.conf with your Confirmate endpoint"
-echo "  2. Paste the Target of Evaluation UUID (created in the EMERALD UI) into"
+echo "  2. Paste the Target of Evaluation UUID (from Confirmate) into"
 echo "     the target_of_evaluation_id field"
 echo "  3. If the orchestrator runs with --auth-enabled=true, set auth.enabled"
 echo "     to true and configure auth.client_id / auth.client_secret"

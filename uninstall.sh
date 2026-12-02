@@ -1,11 +1,11 @@
 #!/bin/bash
 # =============================================================================
-# emerald-addon-clouditor - Uninstaller
+# OneCompliance add-on - Uninstaller
 # =============================================================================
-# Removes the Confirmate Evidence Collection Gateway from OpenNebula.
+# Removes the OneCompliance add-on from OpenNebula.
 # Run as root or oneadmin on the OpenNebula Front-End.
 #
-# Part of the EMERALD project (EU Horizon Europe, Grant No. 101120688)
+# https://github.com/OpenNebula/addon-compliance
 # =============================================================================
 
 set -e
@@ -24,7 +24,7 @@ else
 fi
 
 echo "========================================"
-echo " emerald-addon-clouditor - Uninstaller"
+echo " OneCompliance add-on - Uninstaller"
 echo "========================================"
 echo ""
 

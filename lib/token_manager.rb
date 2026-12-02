@@ -7,7 +7,7 @@
 # server. Any RFC 6749 compatible token endpoint works.
 # Automatically refreshes tokens before expiry. Thread-safe.
 #
-# Part of emerald-addon-clouditor (EMERALD project)
+# Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
 
 require 'net/http'

@@ -21,7 +21,7 @@ the server. With Keycloak, check that `token_url` points to the right realm.
 ## HTTP 400 with a validation message
 
 `target_of_evaluation_id` is not a real ToE. Copy the "Target ID" from the ToE
-"Information" tab in the EMERALD UI.
+"Information" tab in Confirmate.
 
 ## A hook runs but no evidence is stored
 
