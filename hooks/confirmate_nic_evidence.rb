@@ -4,8 +4,7 @@
 # =============================================================================
 # OpenNebula API hook triggered on one.vm.attachnic, one.vm.detachnic,
 # one.vm.attachsg and one.vm.detachsg calls.
-# Extracts NIC data from the API hook template and sends NetworkInterface
-# evidence to Confirmate's Evidence Store.
+# Passes the VM XML after the call to the exporter.
 #
 # Usage (via hook template):
 #   COMMAND = "confirmate_nic_evidence.rb"
@@ -32,7 +31,7 @@ rescue ScriptError, StandardError => e
   exit 0
 end
 
-HookCommon.run('confirmate_nic_evidence') do |api_xml, mapper, client, logger|
+HookCommon.run('confirmate_nic_evidence') do |api_xml, exporter, logger|
   # For one.vm.attachnic and one.vm.detachnic the payload carries the VM XML
   # after the call. one.vm.attachsg and one.vm.detachsg post only the call
   # parameters, so the VM is read back with its id (second IN parameter).
@@ -40,14 +39,5 @@ HookCommon.run('confirmate_nic_evidence') do |api_xml, mapper, client, logger|
   next if vm_xml.nil?
 
   logger.info("NIC change detected for VM #{vm_id}")
-
-  # One security group fetch serves the NIC evidence and the VM evidence.
-  sg_xml_by_id = OntologyMapper.fetch_sg_xml_by_id(vm_xml)
-
-  HookCommon.store_each(client, mapper.map_nics(vm_xml, sg_xml_by_id: sg_xml_by_id), logger, 'NIC')
-
-  # Send the VM again, so networkInterfaceIds shows the new NIC list. It needs
-  # the security group rules too, or the sshRestricted and rdpRestricted labels
-  # disappear on every attach or detach.
-  client.store_evidence(mapper.map_vm(vm_xml, sg_xml_by_id: sg_xml_by_id))
+  exporter.nic(vm_xml)
 end

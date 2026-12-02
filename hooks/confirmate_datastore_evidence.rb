@@ -3,9 +3,8 @@
 # confirmate_datastore_evidence.rb - Datastore evidence hook
 # =============================================================================
 # OpenNebula API hook triggered on one.datastore.allocate, one.datastore.chmod
-# and one.datastore.update. Sends ObjectStorage evidence to Confirmate's
-# Evidence Store, so the ObjectStoragePublicAccessDisabled metric can assess
-# whether a datastore is open to other users.
+# and one.datastore.update. Passes the datastore XML to the exporter, so the
+# compliance engine can assess whether a datastore is open to other users.
 #
 # Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
@@ -26,7 +25,7 @@ rescue ScriptError, StandardError => e
   exit 0
 end
 
-HookCommon.run('confirmate_datastore_evidence') do |api_xml, mapper, client, logger|
+HookCommon.run('confirmate_datastore_evidence') do |api_xml, exporter, logger|
   # one.datastore.chmod changes OTHER_U, the bit the metric reads, but its
   # payload carries no <DATASTORE>. Reading the datastore back by id keeps a
   # permission change from going unreported.
@@ -35,5 +34,5 @@ HookCommon.run('confirmate_datastore_evidence') do |api_xml, mapper, client, log
   next if ds_xml.nil?
 
   logger.info("Datastore change detected: datastore #{ds_id}")
-  client.store_evidence(mapper.map_datastore(ds_xml))
+  exporter.datastore(ds_xml)
 end

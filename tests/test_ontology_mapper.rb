@@ -8,6 +8,7 @@ require 'json'
 
 $LOAD_PATH.unshift(File.join(File.dirname(__FILE__), '..', 'lib'))
 require 'ontology_mapper'
+require 'opennebula_reader'
 
 class TestOntologyMapper < Minitest::Test
   TOE_UUID = '11111111-2222-3333-4444-555555555555'
@@ -212,7 +213,7 @@ class TestOntologyMapper < Minitest::Test
   end
 
   def test_ssh_rdp_labels_omitted_on_malformed_security_group_xml
-    ids = OntologyMapper.security_group_ids(File.read(fixture('vm_template.xml')))
+    ids = OpenNebulaReader.security_group_ids(File.read(fixture('vm_template.xml')))
     sg_map = ids.each_with_object({}) { |i, h| h[i] = '<not-xml' }
     vm = nil
     capture_io do
@@ -223,7 +224,7 @@ class TestOntologyMapper < Minitest::Test
   end
 
   def test_security_group_ids_extracted_from_vm
-    ids = OntologyMapper.security_group_ids(File.read(fixture('vm_template.xml')))
+    ids = OpenNebulaReader.security_group_ids(File.read(fixture('vm_template.xml')))
     # vm_template.xml NIC carries SECURITY_GROUPS "0,1"
     assert_includes ids, '0'
     assert_includes ids, '1'
@@ -232,7 +233,7 @@ class TestOntologyMapper < Minitest::Test
   def test_ssh_rdp_not_restricted_when_sg_allows_all_inbound
     open_sg = '<SECURITY_GROUP><TEMPLATE><RULE><PROTOCOL>ALL</PROTOCOL>' \
               '<RULE_TYPE>INBOUND</RULE_TYPE></RULE></TEMPLATE></SECURITY_GROUP>'
-    ids = OntologyMapper.security_group_ids(File.read(fixture('vm_template.xml')))
+    ids = OpenNebulaReader.security_group_ids(File.read(fixture('vm_template.xml')))
     sg_map = ids.each_with_object({}) { |i, h| h[i] = open_sg }
     vm = @mapper.map_vm(File.read(fixture('vm_template.xml')), sg_xml_by_id: sg_map)['resource']['virtualMachine']
     assert_equal 'false', vm['labels']['sshRestricted'], 'all-inbound SG exposes SSH'
@@ -242,7 +243,7 @@ class TestOntologyMapper < Minitest::Test
   def test_ssh_rdp_restricted_when_only_https_open
     https_only = '<SECURITY_GROUP><TEMPLATE><RULE><PROTOCOL>TCP</PROTOCOL>' \
                  '<RANGE>443</RANGE><RULE_TYPE>INBOUND</RULE_TYPE></RULE></TEMPLATE></SECURITY_GROUP>'
-    ids = OntologyMapper.security_group_ids(File.read(fixture('vm_template.xml')))
+    ids = OpenNebulaReader.security_group_ids(File.read(fixture('vm_template.xml')))
     sg_map = ids.each_with_object({}) { |i, h| h[i] = https_only }
     vm = @mapper.map_vm(File.read(fixture('vm_template.xml')), sg_xml_by_id: sg_map)['resource']['virtualMachine']
     assert_equal 'true', vm['labels']['sshRestricted'], 'only 443 open -> SSH restricted'
@@ -254,7 +255,7 @@ class TestOntologyMapper < Minitest::Test
     restricted = '<SECURITY_GROUP><TEMPLATE><RULE><PROTOCOL>TCP</PROTOCOL>' \
                  '<RANGE>22</RANGE><RULE_TYPE>INBOUND</RULE_TYPE><NETWORK_ID>3</NETWORK_ID>' \
                  '</RULE></TEMPLATE></SECURITY_GROUP>'
-    ids = OntologyMapper.security_group_ids(File.read(fixture('vm_template.xml')))
+    ids = OpenNebulaReader.security_group_ids(File.read(fixture('vm_template.xml')))
     sg_map = ids.each_with_object({}) { |i, h| h[i] = restricted }
     vm = @mapper.map_vm(File.read(fixture('vm_template.xml')), sg_xml_by_id: sg_map)['resource']['virtualMachine']
     assert_equal 'true', vm['labels']['sshRestricted'], 'SSH limited to a network is restricted'

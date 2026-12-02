@@ -3,7 +3,7 @@
 # confirmate_image_evidence.rb - Image state change evidence hook
 # =============================================================================
 # OpenNebula hook triggered when an Image reaches READY state.
-# Sends VMImage evidence to Confirmate's Evidence Store.
+# Passes the image XML to the exporter.
 #
 # Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
@@ -24,6 +24,6 @@ rescue ScriptError, StandardError => e
   exit 0
 end
 
-HookCommon.run('confirmate_image_evidence') do |image_xml, mapper, client, _logger|
-  client.store_evidence(mapper.map_image(image_xml))
+HookCommon.run('confirmate_image_evidence') do |image_xml, exporter, _logger|
+  exporter.image(image_xml)
 end

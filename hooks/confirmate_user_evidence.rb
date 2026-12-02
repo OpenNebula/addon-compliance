@@ -3,9 +3,8 @@
 # confirmate_user_evidence.rb - Identity evidence hook
 # =============================================================================
 # OpenNebula API hook triggered on one.user.allocate and one.user.update.
-# Sends Identity evidence to Confirmate's Evidence Store, so metrics such as
-# AdminMFAEnabled (CIS 4.5) can assess whether privileged accounts have a
-# second factor enrolled.
+# Passes the user XML to the exporter, so the compliance engine can assess
+# whether privileged accounts have a second factor enrolled (CIS 4.5).
 #
 # one.user.update matters as much as allocate: FireEdge writes the enrolled
 # TOTP secret into the user template, so enabling 2FA is an update, not a
@@ -30,7 +29,7 @@ rescue ScriptError, StandardError => e
   exit 0
 end
 
-HookCommon.run('confirmate_user_evidence') do |api_xml, mapper, client, logger|
+HookCommon.run('confirmate_user_evidence') do |api_xml, exporter, logger|
   # one.user.update posts only the call parameters, with no <USER>, so a 2FA
   # change would go unreported. Read the user back by id in that case.
   user_xml, user_id = HookCommon.extra_resource(api_xml, 'USER') \
@@ -38,14 +37,5 @@ HookCommon.run('confirmate_user_evidence') do |api_xml, mapper, client, logger|
   next if user_xml.nil?
 
   logger.info("User change detected: user #{user_id}")
-  evidence = mapper.map_identity(user_xml)
-
-  # nil means a service account (server_cipher). Reporting it would show a
-  # privileged human without MFA that doesn't exist.
-  if evidence.nil?
-    logger.info("User #{user_id} is a service account, no Identity evidence sent")
-    next
-  end
-
-  client.store_evidence(evidence)
+  exporter.user(user_xml)
 end

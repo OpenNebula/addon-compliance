@@ -10,8 +10,9 @@ The first supported engine is [Confirmate](https://github.com/confirmate/confirm
 from Fraunhofer AISEC, which checks the evidence against EUCS and CIS metrics.
 
 The add-on runs as a set of OpenNebula hooks on the Front-end. It has no
-service or daemon. Refer to [How It Works](docs/how-it-works.md) for the
-architecture.
+service or daemon. A generic part reads the OpenNebula resources, and an
+exporter sends the evidence to the engine. Refer to
+[How It Works](docs/how-it-works.md) for the architecture.
 
 ## Development
 
@@ -113,6 +114,7 @@ Optional parameters:
 
 | Parameter | Description |
 |---|---|
+| `engine` | Compliance engine (default `confirmate`, the only engine in this version) |
 | `confirmate.tls.ca_file` | Extra CA bundle, added to the system CAs |
 | `evidence.additional_target_of_evaluation_ids` | Other ToEs that receive a copy of all evidence |
 | `evidence.default_region` | Region label of the resources (default `eu-south-1`) |

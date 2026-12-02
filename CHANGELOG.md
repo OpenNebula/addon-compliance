@@ -5,6 +5,9 @@
 - Two new hooks, `hook-confirmate-sg-attach` and `hook-confirmate-sg-detach`, send the NIC evidence again when a
   security group is attached to or detached from a NIC (`one.vm.attachsg`, `one.vm.detachsg`). Before, the change
   reached the Evidence Store only at the next VM state change.
+- The code has a generic part (`hooks/`, `HookCommon`, `OpenNebulaReader`) and a Confirmate exporter
+  (`ConfirmateExporter`, `OntologyMapper`, `ConfirmateClient`). The new `engine` setting selects the exporter,
+  with `confirmate` as the default. The evidence sent to Confirmate is the same.
 
 ## 1.0.0 (2026-11-18)
 

@@ -3,7 +3,7 @@
 # confirmate_net_evidence.rb - Virtual Network creation evidence hook
 # =============================================================================
 # OpenNebula API hook triggered on one.vn.allocate calls.
-# Sends VirtualNetwork evidence to Confirmate's Evidence Store.
+# Passes the Virtual Network XML to the exporter.
 #
 # Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
@@ -24,7 +24,7 @@ rescue ScriptError, StandardError => e
   exit 0
 end
 
-HookCommon.run('confirmate_net_evidence') do |api_xml, mapper, client, logger|
+HookCommon.run('confirmate_net_evidence') do |api_xml, exporter, logger|
   vnet_xml, vnet_id = HookCommon.extra_resource(api_xml, 'VNET')
   if vnet_xml.nil?
     logger.warn('No VNET element in API hook payload, skipping')
@@ -32,5 +32,5 @@ HookCommon.run('confirmate_net_evidence') do |api_xml, mapper, client, logger|
   end
 
   logger.info("Network creation detected: VNet #{vnet_id}")
-  client.store_evidence(mapper.map_network(vnet_xml))
+  exporter.network(vnet_xml)
 end

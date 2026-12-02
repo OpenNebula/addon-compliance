@@ -2,9 +2,10 @@
 # HookCommon - Code shared by the six hook scripts in hooks/
 # =============================================================================
 # Each hook script only adds this library to $LOAD_PATH and calls
-# HookCommon.run with the code that maps its resource. This file does the rest:
-# it reads the payload, loads the configuration, creates the logger, and
-# catches every error, so that a hook never blocks an OpenNebula operation.
+# HookCommon.run with the code that picks its resource from the payload. This
+# file does the rest: it reads the payload, loads the configuration, creates
+# the logger and the exporter of the compliance engine, and catches every
+# error, so that a hook never blocks an OpenNebula operation.
 #
 # Part of the OneCompliance add-on (OpenNebula/addon-compliance)
 # =============================================================================
@@ -18,8 +19,7 @@ require 'base64'
 require 'yaml'
 require 'logger'
 require 'rexml/document'
-require 'confirmate_client'
-require 'ontology_mapper'
+require 'confirmate_exporter'
 
 module HookCommon
   LOG_FILE = '/var/log/one/confirmate-evidence.log'
@@ -31,7 +31,7 @@ module HookCommon
     'error' => Logger::ERROR
   }.freeze
 
-  # Runs one hook. Yields the decoded payload XML, a mapper, a client and the
+  # Runs one hook. Yields the decoded payload XML, the exporter and the
   # logger. Any error is written to stderr and to the log file, and the hook
   # exits 0, because a failed hook must never block OpenNebula.
   #
@@ -52,7 +52,7 @@ module HookCommon
     logger = create_logger(config)
 
     logger.info("#{name} triggered")
-    yield xml, OntologyMapper.new(config), ConfirmateClient.new(config, logger), logger
+    yield xml, create_exporter(config, logger), logger
     logger.info("#{name} completed")
   rescue StandardError => e
     msg = "#{name}: #{e.message}\n#{e.backtrace&.first(5)&.join("\n")}"
@@ -114,15 +114,13 @@ module HookCommon
     [resource_xml, id]
   end
 
-  # Sends each evidence and logs a failure instead of raising it, so that one
-  # rejected NIC or disk doesn't stop the others.
-  def self.store_each(client, evidences, logger, kind)
-    evidences.each do |evidence|
-      begin
-        client.store_evidence(evidence)
-      rescue StandardError => e
-        logger.warn("Failed to send #{kind} evidence: #{e.message}")
-      end
+  # Returns the exporter of the compliance engine set in `engine:` of the
+  # configuration. Without the key, the engine is Confirmate.
+  def self.create_exporter(config, logger)
+    engine = (config['engine'] || 'confirmate').to_s
+    case engine
+    when 'confirmate' then ConfirmateExporter.new(config, logger)
+    else raise "Unknown engine '#{engine}' in confirmate-evidence.conf. Supported engines: confirmate"
     end
   end
 
