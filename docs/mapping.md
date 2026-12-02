@@ -1,16 +1,16 @@
-# Resource mapping
+# Evidence Mapping
 
 The add-on maps each OpenNebula resource to a type of the Confirmate ontology
 (`confirmate.ontology.v1`). Every evidence also carries the raw OpenNebula XML,
 with the values of any element or attribute whose name contains `PASSWORD`,
-`PASSWD`, `SECRET` or `TOKEN` replaced by `[REDACTED]`. If the XML cannot be
+`PASSWD`, `SECRET` or `TOKEN` replaced by `[REDACTED]`. If the XML can't be
 parsed, no raw XML is attached.
 
-## Labels that repeat ontology values
+## Labels That Repeat Ontology Values
 
 The Evidence Store serialises with protojson, which drops `false` booleans and
-empty lists. A non-compliant value would then look like missing evidence in the
-EMERALD UI. For this reason the add-on also writes these values as string
+empty lists. A non-compliant value would then look like missing evidence in a
+dashboard that reads the stored JSON. For this reason the add-on also writes these values as string
 labels, for example `labels.backupEnabled = "false"`. The metrics still read the
 ontology fields.
 
@@ -25,7 +25,7 @@ ontology fields.
 | `DISK` (all) | `blockStorageIds` | Each disk is also sent as its own evidence |
 | `NIC/EXTERNAL`, `IP6_GLOBAL` or a non-RFC 1918 IP | `internetAccessibleEndpoint`, `labels.publicIp` | CIS 4.4 |
 | `LOG` or `MONITORING` | `bootLogging.enabled`, `osLogging.enabled` | Heuristic |
-| Front-end logrotate policy | `bootLogging.retentionPeriod`, `osLogging.retentionPeriod` | `rotate N` times the daily, weekly or monthly cycle, in seconds. Omitted if the file cannot be read |
+| Front-end logrotate policy | `bootLogging.retentionPeriod`, `osLogging.retentionPeriod` | `rotate N` times the daily, weekly or monthly cycle, in seconds. Omitted if the file can't be read |
 | None | `automaticUpdates.enabled` | Always `false`, OpenNebula has no source for it |
 | `DISK/ENCRYPTION` or `ENCRYPT` | `labels.diskEncryption` | CIS 4.3. `"true"` only when every disk is encrypted |
 | Security group inbound rules | `labels.sshRestricted`, `labels.rdpRestricted` | CIS 9.2 and 9.3. See the security group rule below |
@@ -44,7 +44,7 @@ ontology fields.
 | Security group inbound rules | `accessRestriction.l3Firewall.allowedSources` | Sources allowed to reach ports 22 or 3389, as an IP range, `vnet:{id}` or `0.0.0.0/0` |
 
 The hooks read every security group of the VM with `onesecgroup show -x`.
-If any group cannot be read, the add-on omits the SSH, RDP and firewall fields,
+If any group can't be read, the add-on omits the SSH, RDP and firewall fields,
 because the missing group could contain the rule that opens the port.
 
 ## Disk to BlockStorage
@@ -66,7 +66,7 @@ One evidence per VM disk, with id `one-disk-{vm_id}-{disk_id}` and the VM as
 | `REGTIME` | `creationTime` | |
 | `PERMISSIONS/OTHER_U` | `labels.publicAccess` | `VMImage` has no `publicAccess` field |
 
-## Virtual network to VirtualNetwork
+## Virtual Network to VirtualNetwork
 
 `ID` becomes `one-vnet-{id}`, plus `NAME` and the region label.
 
@@ -91,7 +91,7 @@ and Sunstone use it internally, and it never enrols a second factor.
 | `PERMISSIONS/OTHER_M`, `OTHER_A` | `labels.otherManage`, `labels.otherAdmin` | |
 | `TYPE` | `labels.datastoreType` | |
 
-## EUCS and CIS controls
+## EUCS and CIS Controls
 
 | Control | Evidence |
 |---|---|

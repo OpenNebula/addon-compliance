@@ -3,7 +3,7 @@
 # OneCompliance add-on - Installer
 # =============================================================================
 # Installs the OneCompliance add-on for OpenNebula.
-# Run as root or oneadmin on the OpenNebula Front-End.
+# Run as root or oneadmin on the OpenNebula Front-end.
 #
 # https://github.com/OpenNebula/addon-compliance
 # =============================================================================

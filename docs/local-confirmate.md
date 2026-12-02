@@ -1,8 +1,8 @@
-# Local Confirmate for testing
+# Local Confirmate
 
-Use this when you do not have a Confirmate deployment yet. It starts an
-in-memory test instance on any Linux host that the OpenNebula front-end can
-reach.
+Use a local Confirmate when you don't have a Confirmate deployment yet. These
+steps start an in-memory test instance on any Linux host that the OpenNebula
+Front-end can reach.
 
 ```bash
 # 1) Install Go 1.26 or later
@@ -41,7 +41,7 @@ The in-memory database loses its data on restart. For a persistent instance,
 drop `--db-in-memory` and add `--db-host`, `--db-port`, `--db-user`,
 `--db-password` and `--db-name` for a Postgres backend.
 
-## Send a test evidence
+## Send a Test Evidence
 
 ```bash
 sudo truncate -s0 /var/log/one/confirmate-evidence.log
@@ -62,7 +62,7 @@ sudo -u oneadmin onevnet delete $VNET_ID
 
 The log should show `Evidence ... stored successfully (HTTP 200)`.
 
-## Read the assessment results
+## Read the Assessment Results
 
 ```bash
 ACCESS=$(curl -sS -u confirmate:confirmate \
@@ -87,11 +87,11 @@ Each result points to its evidence by ID.
 }
 ```
 
-An empty `{}` usually means the account cannot read the ToE. A service client
-like the one the add-on uses can send evidence but often cannot read results,
+An empty `{}` usually means the account can't read the ToE. A service client
+like the one the add-on uses can send evidence but often can't read results,
 so query with a user account or an administrator.
 
-## Smoke test
+## Smoke Test
 
 `tests/smoke.rb` posts one evidence end to end and is skipped when no
 Confirmate is reachable. It reads `CONFIRMATE_URL`, `TOE_ID`,

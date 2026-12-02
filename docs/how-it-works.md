@@ -1,15 +1,15 @@
 # How It Works
 
-The add-on runs on the OpenNebula Front-end. It has no service or daemon.
-OpenNebula runs one hook script for each resource change, and the script ends
-after it sends the evidence.
+The OneCompliance add-on runs on the OpenNebula Front-end. It has no service or
+daemon. OpenNebula runs one hook script for each resource change, and the
+script ends after it sends the evidence.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────┐
-│  OpenNebula front-end                                                │
+│  OpenNebula Front-end                                                │
 │                                                                      │
 │  ┌───────────────────┐    ┌───────────────────────────────────────┐  │
-│  │ VMs, NICs, images │    │ this add-on                           │  │
+│  │ VMs, NICs, images │    │ OneCompliance add-on                  │  │
 │  │ networks, users,  │    │                                       │  │
 │  │ datastores        │    │  hooks/   one script per resource     │  │
 │  │                   │──> │  lib/     HookCommon (shared steps)   │  │
@@ -21,7 +21,7 @@ after it sends the evidence.
 └──────────────────────────────────────────────────────────────────────┘
                                    │
                                    │  POST /v1/evidence_store/evidence
-                                   │  HTTPS + OAuth2 token (for example Keycloak)  
+                                   │  HTTPS + OAuth2 token (for example Keycloak)
                                    ▼
 ┌──────────────────────────────────────────────────────────────────────┐
 │  Confirmate (Fraunhofer AISEC)                                       │
@@ -51,5 +51,5 @@ after it sends the evidence.
 | `lib/confirmate_client.rb` | Sends `POST /v1/evidence_store/evidence`, gets a new token on HTTP 401 and tries 3 times on other temporary errors |
 | `templates/hook-*.tmpl` | The 14 hook definitions that `install.sh` registers with `onehook create` |
 
-Refer to [Resource mapping](mapping.md) for every field the add-on sends and the
+Refer to [Evidence Mapping](mapping.md) for every field the add-on sends and the
 controls it supports.
